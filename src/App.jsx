@@ -1,5 +1,5 @@
-import React from 'react'
-import { Link, NavLink, Route, Routes } from 'react-router-dom'
+import React, { useState } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Nav from './components/Nav'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -11,26 +11,42 @@ import Update from './components/Update'
 import Edit from './components/Edit'
 import Delete from './components/Delete'
 import DeleteData from './components/DeleteData'
-
+import Login from './components/Login'
+import Logout from './components/Logout'
 
 
 function App() {
+  const [user, setUser] = useState(() => localStorage.getItem('contactAppUser'))
+
+  const login = (email) => {
+    localStorage.setItem('contactAppUser', email)
+    setUser(email)
+  }
+
+  const logout = () => {
+    localStorage.removeItem('contactAppUser')
+    setUser(null)
+  }
+
+  const protectedPage = (page) => user ? page : <Navigate to="/login" replace />
+
   return (
     <>
       <Header />
       <div className="row">
-
-        <Nav />
-        <div className="main">
+        {user && <Nav />}
+        <div className={user ? 'main' : 'main auth-main'}>
           <Routes>
-            <Route path='/' element={<Home />} ></Route>
-            <Route path='/insert' element={<Insert />} ></Route>
-            <Route path='/view' element={<View />} ></Route>
-            <Route path='/Card/:id' element={<Card />}></Route>
-            <Route path='/update' element={<Update />} ></Route>
-            <Route path='/edit/:id' element={<Edit />}></Route>
-            <Route path='/delete' element={<Delete />} ></Route>
-            <Route path='/deletedata/:id' element={<DeleteData />}></Route>
+            <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login onLogin={login} />} />
+            <Route path="/logout" element={user ? <Logout onLogout={logout} /> : <Navigate to="/login" replace />} />
+            <Route path="/" element={protectedPage(<Home />)} />
+            <Route path="/insert" element={protectedPage(<Insert />)} />
+            <Route path="/view" element={protectedPage(<View />)} />
+            <Route path="/Card/:id" element={protectedPage(<Card />)} />
+            <Route path="/update" element={protectedPage(<Update />)} />
+            <Route path="/edit/:id" element={protectedPage(<Edit />)} />
+            <Route path="/delete" element={protectedPage(<Delete />)} />
+            <Route path="/deletedata/:id" element={protectedPage(<DeleteData />)} />
           </Routes>
         </div>
       </div>

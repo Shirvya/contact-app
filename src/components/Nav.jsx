@@ -10,6 +10,7 @@ function Nav() {
                 <li><NavLink to="/view">View</NavLink></li>
                 <li><NavLink to="/update">Update</NavLink></li>
                 <li><NavLink to="/delete">Delete</NavLink></li>
+                <li><NavLink to="/logout">Logout</NavLink></li>
             </ul>
         </div>
     )

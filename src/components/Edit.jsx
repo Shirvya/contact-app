@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 
 function Edit() {
   const [Student, setStudent] = useState({})
+  const [error, setError] = useState('')
 
   const go = useNavigate()
   const { id } = useParams()
@@ -19,9 +20,14 @@ function Edit() {
   }, [])
 
 
-  const updateData=()=>{
-    axios.put(`https://6b0aa83aad1cde8121140fa6.mockapi.io/api/v1/students/${id}`,Student)
-    go('/update')
+  const updateData = async () => {
+    try {
+      await axios.put(`https://6b0aa83aad1cde8121140fa6.mockapi.io/api/v1/students/${id}`, Student)
+      go('/update')
+    } catch (error) {
+      console.error('Unable to update contact:', error)
+      setError('Unable to update contact. Please try again.')
+    }
   }
 
   return (
@@ -53,6 +59,7 @@ function Edit() {
           onChange={(e) =>setStudent({...Student,mobile:e.target.value})}
           placeholder='Enter mobile' />
 
+        {error && <p className="form-error">{error}</p>}
         <button onClick={updateData}>Update Data</button>
       </div>
     </div>

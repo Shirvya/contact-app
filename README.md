@@ -15,6 +15,8 @@
 
 > Nav
 
+> Login / Logout
+
 > Home
 
 > Insert
@@ -36,3 +38,5 @@
 > put(): update
 
 > delete(): delete
+
+> Login is a front-end demo only. It does not verify accounts; connect an authentication service before using it for real users.

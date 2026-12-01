@@ -13,10 +13,17 @@ function Insert() {
   },[])
 
     const [student,setStudent]=useState({name:"",age:"",course:"",email:"",mobile:""})
+    const [error, setError] = useState('')
 
-    const insertData=()=>{
-        axios.post('https://6b0aa83aad1cde8121140fa6.mockapi.io/api/v1/students',student)
-        go('/view')
+    const insertData = async (event) => {
+        event.preventDefault()
+        try {
+            await axios.post('https://6b0aa83aad1cde8121140fa6.mockapi.io/api/v1/students', student)
+            go('/view')
+        } catch (error) {
+            console.error('Unable to add contact:', error)
+            setError('Unable to add contact. Please try again.')
+        }
     }
 
     return (
@@ -61,6 +68,7 @@ function Insert() {
                         onChange={(e)=>setStudent({...student,mobile:e.target.value})}
                     />
 
+                    {error && <p className="form-error">{error}</p>}
                     <button type="submit">Submit</button>
                 </form>
             </div>
