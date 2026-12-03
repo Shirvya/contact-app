@@ -31,6 +31,7 @@ function App() {
   const protectedPage = (page) => user ? page : <Navigate to="/login" replace />
 
   return (
+    
     <>
       <Header />
       <div className="row">
